@@ -1,0 +1,22 @@
+{
+  "items": {
+    "wayfarer:windstep": {
+      "name": ["Windstep Ring", "踏风戒指"], "icon": "sprItemAccesoryCelerityRing",
+      "slot": "accessory", "stats": {"movementSpeedPercent": 15}
+    },
+    "wayfarer:last_stand": {
+      "name": ["Last Stand", "背水护符"], "icon": "sprItemAccesoryTalisman",
+      "slot": "accessory", "condition": {"healthBelowPercent": 30},
+      "stats": {"meleeDamagePercent": 25}
+    },
+    "wayfarer:echo": {
+      "name": ["Echo Ring", "回响戒指"], "icon": "sprItemAccesoryOpalRing",
+      "slot": "accessory", "onHit": {"hits": 3, "windowSeconds": 4, "cooldownSeconds": 2, "heal": 12}
+    }
+  },
+  "recipes": {
+    "wayfarer:make_windstep": {"output": "wayfarer:windstep", "needs": {"tinkerlands:wood": 2}},
+    "wayfarer:make_last_stand": {"output": "wayfarer:last_stand", "needs": {"tinkerlands:wood": 3}},
+    "wayfarer:make_echo": {"output": "wayfarer:echo", "needs": {"tinkerlands:wood": 4}}
+  }
+}

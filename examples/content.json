@@ -1,0 +1,14 @@
+{
+  "items": {
+    "joinery:peg": {"name": ["Wooden peg", "木榫"], "icon": "sprItemWood", "stack": 99},
+    "joinery:seat": {"name": ["Travel stool", "旅行矮凳"], "icon": "sprItemStool",
+      "building": {"style": "stool", "sprite": "sprInteractableStool"}},
+    "joinery:bench": {"name": ["Trail workbench", "旅行工作台"], "icon": "sprItemWorkingTable",
+      "building": {"style": "working_table", "sprite": "sprInteractableWorkingTable"}}
+  },
+  "recipes": {
+    "joinery:cut_pegs": {"output": "joinery:peg", "needs": {"tinkerlands:wood": 1}},
+    "joinery:join_seat": {"output": "joinery:seat", "needs": {"joinery:peg": 1, "tinkerlands:wood": 2}},
+    "joinery:join_bench": {"output": "joinery:bench", "needs": {"joinery:peg": 1, "tinkerlands:wood": 4}}
+  }
+}

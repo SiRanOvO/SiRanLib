@@ -1,0 +1,12 @@
+{
+  "items": {
+    "ember:cap": {"name":["Cap","头盔"],"slot":"head","defense":4,"icon":"sprItemHelmetIron","sprite":"sprEquipmentHelmetIronArmor"},
+    "ember:coat": {"name":["Coat","外衣"],"slot":"body","defense":7,"icon":"sprItemArmorIron","sprite":"sprEquipmentBodyIronArmor","handSprite":"sprEquipmentHandIronArmor"},
+    "ember:legs": {"name":["Legs","护腿"],"slot":"legs","defense":5,"icon":"sprItemPantsIron","sprite":"sprEquipmentPantsIronArmor"},
+    "ember:counter": {"name":["Counter","反击"],"slot":"accessory","icon":"sprItemAccesoryTalisman","onHurt":{"hits":2,"windowSeconds":5,"cooldownSeconds":4,"heal":16}},
+    "ember:charm": {"name":["Charm","护身符"],"slot":"accessory","inInventory":true,"icon":"sprItemAccesoryCelerityRing","effects":["tinkerlands:mp_max_100","tinkerlands:mp_max_100"],"stats":{"maxHealth":20,"criticalChancePercent":7,"magicDamagePercent":13,"rangedDamagePercent":14,"manaCostPercent":-25}}
+  },
+  "sets": {
+    "ember:chorus": {"pieces":["ember:cap","ember:coat","ember:legs"],"stats":{"musicDamagePercent":13,"summonDamagePercent":21,"musicCritPercent":4}}
+  }
+}
