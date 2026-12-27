@@ -4,7 +4,7 @@
 
 ## 从一个事件项目开始
 
-在 SDK 1.1.0 根目录创建一个只监听事件的独立项目。下列命令中的 `../SignalMod` 须为新目录。
+在 SDK 1.2.0 根目录创建一个只监听事件的独立项目。下列命令中的 `../SignalMod` 须为新目录。
 
 ~~~powershell
 python3 -B -X utf8 new_mod.py signalmod ../SignalMod --modules events
@@ -25,7 +25,7 @@ OnModLoad(function() {
 
 ## 选哪些模块
 
-多个名字用空格分隔。独立项目要设置页可用 `--modules panel`。共享项目要注册装备并按名称查询物品，可用 `--shared --modules equipment items`。共享项目继续使用运行库 1.0.0。
+多个名字用空格分隔。独立项目要设置页可用 `--modules panel`。共享项目要注册装备并按名称查询物品，可用 `--shared --modules equipment items`。新建的共享项目默认要求运行库 1.1.0。
 
 | 模块 | 能力 | 自动带入的功能 |
 | --- | --- | --- |

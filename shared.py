@@ -1,5 +1,5 @@
 """One calling convention for the runtime and the thin client generated for each mod."""
-from widgets import ROOT, read
+from widgets import ROOT, language_source, read
 
 # Function, GML parameters, extra argument supplied by the link, result while unavailable, module.
 SERVICES = (
@@ -30,11 +30,12 @@ def field(name):
 
 def runtime_source():
     data = ('session', 'records', 'items')
-    services = ('dispatch', 'runtime', 'effects', 'contracts', 'native_events')
+    services = ('dispatch', 'runtime', 'effects', 'contracts', 'native_events', 'building_ids')
     code = '\n\n'.join('\n'.join(read(ROOT/'src'/f'{name}.gml') for name in group)
                        for group in (data, services))
     exports = ',\n        '.join(f'{field(name)}:@MOD@_{name}' for name, *_ in SERVICES)
-    return code.replace('@EXPORTS@', exports).replace('@MOD@', 'SiRanLib')
+    language = language_source('SiRanLib_Chinese')
+    return language + code.replace('@EXPORTS@', exports).replace('@MOD@', 'SiRanLib')
 
 
 def client_source(prefix, modules=None):

@@ -57,4 +57,6 @@ python3 -B -X utf8 dependencies.py ../TradeDemo/mods
 
 Look for `SIRAN_CONTENT_FAIL` and the failed key when an ingredient, sprite or station is unavailable. Recipes and buildings are appended only after the whole batch passes. The native loader may already have read some items. When the runtime is missing, a content mod can still register complete static definitions while dependent scripts pause.
 
-**Placed buildings still depend on native entity numbers.** Before changing building mods, load order or the game build, [back up and compare](tools.en.md). Use a copy to inspect objects at their original coordinates and try their interactions. Name-based registration cannot migrate an existing map automatically.
+In single-player, runtime 1.1.0 saves building keys and IDs per island. It matches keys to the current IDs and updates affected cells before the game creates buildings. Keep published keys stable. A missing definition for a placed building or a damaged ID record stops the load.
+
+For an existing world, [back up and compare](tools.en.md) first. Keep the building mods and order from your last good save. With the runtime enabled, check positions and interactions on each affected island, then save that island. If buildings were already misplaced before its first record, restore a known good backup.

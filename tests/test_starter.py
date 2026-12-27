@@ -127,8 +127,10 @@ class Starter(unittest.TestCase):
         cli('build.py',cwd=self.project)
         cli('build.py','--out-dir',self.project)
         cli('dependencies.py',self.project)
+        with ZipFile(self.project/'SiRanLib.zip') as provider:
+            version = json.loads(provider.read('siranlib.json'))['version']
         with ZipFile(self.project/'SiRanLib.zip','w') as older:
-            older.writestr('siranlib.json',json.dumps(dict(prefix='siranlib',version='1.0.0')))
+            older.writestr('siranlib.json',json.dumps(dict(prefix='siranlib',version=version)))
             older.writestr('scripts/siranlib@main.json','{"key":"siranlib@main"}')
         self.assertIn('row',cli('dependencies.py',self.project,expected=1))
         # A stale generated link must not silently omit a requirement advertised in the ZIP.

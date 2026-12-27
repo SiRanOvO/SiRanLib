@@ -7,9 +7,8 @@ from bundle import write_bundle, parts, registration_id
 from shared import SERVICES, field, runtime_source
 from widgets import ROOT
 
-VERSION = '1.0.0'
-# Module selection is a build feature. Clients still run on the published provider.
-SDK_VERSION = '1.1.0'
+VERSION = '1.1.0'
+SDK_VERSION = '1.2.0'
 
 
 def build(destination):

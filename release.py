@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 MODULES = '''backup background_game build bundle compare content dependencies diagnose equipment
              equipment_native game_path game_probe new_mod release shared siranlib sync updates widgets
              windows_process_memory'''
-SCRIPTS = '''content contracts controls dependency dispatch effects events hub item_ui items keys language
+SCRIPTS = '''building_ids content contracts controls dependency dispatch effects events hub item_ui items keys language
              event_bridge native_events panel panel_bridge pinyin pinyin_data records runtime scroll search session settings ui'''
 EXAMPLES = '''README.md README.en.md build_all.py content.json equipment.json picker.gml trade.py
               trade/amber.gml trade/joinery.gml'''

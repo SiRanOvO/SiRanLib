@@ -2,13 +2,13 @@
 
 [English](README.en.md) · [快速上手](docs/quickstart.md) · [试玩示例](examples/README.md) · [许可证](LICENSE)
 
-SiRanLib 帮你用 `foundry:machine` 这样的名字制作物品、写配方、给装备添加效果。简单的 Mod 可以独立发包。需要跨 Mod 查询或按目标计数时，多个 Mod 可以共用一份运行库。
+SiRanLib 是 Tinkerlands 的共享前置。**运行库 1.1.0** 会记录每座岛上自定义建筑的编号，在模组加载顺序变化后按建筑标识恢复原来的建筑。支持 Windows Steam 正式版单人模式。
 
-**SDK 1.1.0** 支持[按需选择模块](docs/modules.md)，共享项目继续使用 **运行库 1.0.0**。开发者预览版面向 Windows 上的 Tinkerlands Steam 正式版单人模式。游戏更新后，先在测试世界核对相关内容。
+玩 [Tinkerlands Storage](https://github.com/SiRanOvO/TinkerlandsStorage/releases/latest) 请同时安装 `Tinkerlands_Storage_1.0.0.zip` 和 [SiRanLib.zip](https://github.com/SiRanOvO/SiRanLib/releases/latest/download/SiRanLib.zip)。**SDK 1.2.0** 是给 Mod 作者使用的开发工具。
 
 ## 该下载哪个文件
 
-从本仓库的 Releases 选择对应的附件。
+[下载最新版本](https://github.com/SiRanOvO/SiRanLib/releases/latest)
 
 | 要做的事 | 下载 | 操作 |
 | --- | --- | --- |
@@ -16,7 +16,13 @@ SiRanLib 帮你用 `foundry:machine` 这样的名字制作物品、写配方、�
 | 自己制作 Mod | `SiRanLib-SDK.zip` | 解压到游戏目录外，用 Python 3.11 或更新版本构建。所有生成工具和离线词典都随包提供。 |
 | 先玩再看源码 | `SiRanLib-Examples.zip` | 解压后阅读 README。选择一组 ZIP，`projects/` 下有对应的可编辑工程。示例包已含运行库。 |
 
-玩家只需安装一份前置。升级时退出游戏，替换旧文件，删除改名后残留的重复副本。使用 ModList 时同时开启依赖方和前置。ModList 可选。SiRanLib 本身没有菜单，效果由调用它的 Mod 提供。日常使用独立 Mod 无需另装前置。
+玩家只需安装一份前置。升级时退出游戏，替换旧文件，删除改名后残留的重复副本。使用 ModList 时同时开启依赖方和前置。ModList 可选。SiRanLib 本身没有菜单。
+
+## 第一次在旧世界启用
+
+先备份角色和世界。保留上次正常游玩时的建筑 Mod 版本和顺序，启用运行库，逐岛核对已摆放建筑的位置和交互，确认正确后各保存一次。每座岛从这次保存开始有自己的编号记录。首次记录前已经错位的建筑需要从正常备份恢复。
+
+以后保持运行库启用。已放置的建筑缺少定义时，游戏会退回主菜单，按提示恢复对应的 Mod 后重试。
 
 ## 从一件装备开始
 

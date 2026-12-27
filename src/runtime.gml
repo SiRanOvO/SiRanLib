@@ -6,6 +6,7 @@ function @MOD@_Hub() {
 OnModLoad(function() {
     variable_global_set("__SiRanLib_API", {
         version:"@VERSION@", parts:@PARTS@, tick:0, listeners:{}, contracts:{}, effects:[],
+        islandLoad:undefined, buildingNotice:undefined,
         countItem:method(undefined,asset_get_index("container_count_item")),
         @EXPORTS@
     });
@@ -14,5 +15,6 @@ OnModLoad(function() {
 OnModUpdate(function() {
     var _service = @MOD@_Hub();
     _service.tick++;
+    if (is_struct(_service.islandLoad) && !_service.islandLoad.applied) @MOD@_LoadBuildings(_service);
     if (array_length(_service.effects)>0) @MOD@_UpdateEffects(_service);
 });

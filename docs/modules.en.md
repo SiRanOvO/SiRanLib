@@ -4,7 +4,7 @@
 
 ## Start with an event listener
 
-Run these commands from the SDK 1.1.0 root. Choose a new directory for `../SignalMod`.
+Run these commands from the SDK 1.2.0 root. Choose a new directory for `../SignalMod`.
 
 ~~~powershell
 python3 -B -X utf8 new_mod.py signalmod ../SignalMod --modules events
@@ -25,7 +25,7 @@ OnModLoad(function() {
 
 ## Choose modules
 
-Separate names with spaces. For a standalone settings panel use `--modules panel`. For shared equipment with item lookups use `--shared --modules equipment items`. Shared projects still use runtime 1.0.0.
+Separate names with spaces. For a standalone settings panel use `--modules panel`. For shared equipment with item lookups use `--shared --modules equipment items`. New shared projects require runtime 1.1.0 by default.
 
 | Module | Features | Dependencies and scope |
 | --- | --- | --- |

@@ -2,13 +2,13 @@
 
 [简体中文](README.md) · [Quick start](docs/quickstart.en.md) · [Playable examples](examples/README.en.md) · [License](LICENSE)
 
-SiRanLib lets you use names such as `foundry:machine` in item definitions, recipes and equipment effects. Ship a standalone ZIP for a small mod, or share one runtime across mods for queries and per-target counters.
+SiRanLib is a shared runtime for Tinkerlands on the Windows Steam public build in single-player. **Runtime 1.1.0** records building IDs for each island and matches placed buildings by key when the mod load order changes.
 
-**SDK 1.1.0** lets you [choose modules](docs/modules.en.md). Shared mods still use **runtime 1.0.0**. This developer preview targets single-player games on the Windows Steam public build of Tinkerlands. Check affected content in a test world after game updates.
+For [Tinkerlands Storage](https://github.com/SiRanOvO/TinkerlandsStorage/releases/latest), install both `Tinkerlands_Storage_1.0.0.zip` and [SiRanLib.zip](https://github.com/SiRanOvO/SiRanLib/releases/latest/download/SiRanLib.zip). **SDK 1.2.0** is for mod authors.
 
 ## Choose a download
 
-Find the following assets under Releases in this repository.
+[Download the latest release](https://github.com/SiRanOvO/SiRanLib/releases/latest)
 
 | Goal | Download | What to do |
 | --- | --- | --- |
@@ -16,7 +16,13 @@ Find the following assets under Releases in this repository.
 | Make a mod | `SiRanLib-SDK.zip` | Extract outside the game. Use Python 3.11 or later. The SDK includes the generators and an offline pinyin dictionary. |
 | Try a working mod and edit it | `SiRanLib-Examples.zip` | Extract and follow the README. Pick one set of ZIPs. Editable source is in `projects/`. The runtime is included. |
 
-Keep one copy of the runtime. To update, exit the game, replace the file and remove any duplicate copies under old names. If you use ModList, enable both the mod and the runtime. ModList is optional. SiRanLib has no menu of its own. The mod using it supplies the gameplay. Standalone mods need no extra download.
+Keep one copy of the runtime. To update, exit the game, replace the file and remove any duplicate copies under old names. If you use ModList, enable both the mod and the runtime. ModList is optional. SiRanLib has no menu of its own.
+
+## First use in an existing world
+
+Back up your character and world. Keep the building mods and load order from your last good save. With the runtime enabled, visit each island where you placed mod buildings. Check their positions and interactions, then save each island once. That save establishes its first ID record. If buildings have already changed into other objects, restore a known good backup first.
+
+Keep the runtime enabled. If a placed building is missing its definition, loading stops at the main menu. Restore the mod that provides the missing building and try again.
 
 ## Make a ring
 

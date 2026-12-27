@@ -47,6 +47,6 @@ python3 -B -X utf8 dependencies.py ../GearMods
 
 ## 启动排查
 
-成功时，调试日志会出现 `SiRanLib client=wayfarer state=ready`。`missing` 表示未找到前置，`paused` 表示前置更新已暂停，`incompatible` 表示版本或必需接口不符。检查前置是否重复、是否同时开启，是否来自同一次预览发布。`content_error` 时先搜索 `SIRAN_CONTENT_FAIL`，检查物品、配方和工作台。增删或替换 ZIP 需要退出游戏。
+成功时，调试日志会出现 `SiRanLib client=wayfarer state=ready`。`missing` 表示未找到前置，`paused` 表示前置更新已暂停，`incompatible` 表示版本或必需接口不符。检查前置是否重复、是否同时开启，运行库是否达到所需版本。`content_error` 时先搜索 `SIRAN_CONTENT_FAIL`，检查物品、配方和工作台。增删或替换 ZIP 需要退出游戏。
 
 `_OnReady` 会在恢复服务时再次调用，适合注册监听、查询物品。奖励逻辑需自行避免重复发放。游戏原生回调先判断 `wayfarer_Ready()`，需要背包或记录时再判断 `wayfarer_SessionReady()`。更多见[接口速查](api.md)。

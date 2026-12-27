@@ -47,6 +47,6 @@ The first command builds the runtime and the third builds your content mod. Once
 
 ## Troubleshoot startup
 
-Look for `SiRanLib client=wayfarer state=ready` in the debug log. `missing` means no provider was found, `paused` means the provider stopped updating and `incompatible` means a version or required API mismatch. Check for duplicate copies, disabled mods and files from different previews. For `content_error` search for `SIRAN_CONTENT_FAIL` and inspect the named item, recipe or station. Exit the game before changing ZIPs.
+Look for `SiRanLib client=wayfarer state=ready` in the debug log. `missing` means no provider was found, `paused` means the provider stopped updating and `incompatible` means a version or required API mismatch. Check for duplicate copies, disabled mods and an outdated runtime. For `content_error` search for `SIRAN_CONTENT_FAIL` and inspect the named item, recipe or station. Exit the game before changing ZIPs.
 
 `_OnReady` runs again when service resumes. Use it for registrations and lookups. Make sure rewards cannot be granted twice. In native callbacks check `wayfarer_Ready()`, then `wayfarer_SessionReady()` for inventory or record access. See the [API reference](api.en.md).
