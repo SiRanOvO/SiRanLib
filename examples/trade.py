@@ -14,7 +14,7 @@ from new_mod import create
 
 def project(root, prefix, services, item, names, material):
     folder = root/prefix
-    create(folder, prefix, shared=True)
+    create(folder, prefix, shared=True, modules=['content', 'items', 'events', 'contracts'])
     config = folder/'siranlib.json'
     data = json.loads(config.read_text(encoding='utf-8'))
     data['needsApi'] = services

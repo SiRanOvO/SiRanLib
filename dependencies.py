@@ -7,7 +7,30 @@ import re
 from zipfile import BadZipFile, ZipFile
 
 from bundle import METADATA, parts
-from content import identifier, native_key, unique
+
+
+def identifier(value):
+    if not isinstance(value, str) or not re.fullmatch('[A-Za-z_][A-Za-z0-9_]*', value):
+        raise ValueError(f'Invalid content identifier {value!r}')
+    return value
+
+
+def native_key(name):
+    """Translate a public reference, preserving unqualified stock keys."""
+    owner, sep, path = name.partition(':')
+    if not sep:
+        return identifier(name)
+    path = identifier(path)
+    return path if owner == 'tinkerlands' else identifier(owner) + '@' + path
+
+
+def unique(pairs):
+    result = {}
+    for name, value in pairs:
+        if name in result:
+            raise ValueError('Duplicate content key: ' + name)
+        result[name] = value
+    return result
 
 
 def check_api(names):
@@ -20,6 +43,8 @@ def library_minimum(requires):
     if not isinstance(requires, dict) or set(requires) != {'siranlib'}:
         raise ValueError('Expected only requires.siranlib with a minimum version')
     version = requires['siranlib']
+    if not isinstance(version, str):
+        raise ValueError('requires.siranlib must be a version string')
     parts(version)
     return version
 

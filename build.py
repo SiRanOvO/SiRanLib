@@ -3,12 +3,13 @@ import argparse
 import json
 from pathlib import Path
 
-from bundle import write_bundle, parts
-from content import registration_id
+from bundle import write_bundle, parts, registration_id
 from shared import SERVICES, field, runtime_source
 from widgets import ROOT
 
 VERSION = '1.0.0'
+# Module selection is a build feature. Clients still run on the published provider.
+SDK_VERSION = '1.1.0'
 
 
 def build(destination):

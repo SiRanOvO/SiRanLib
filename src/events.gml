@@ -28,8 +28,4 @@ function @MOD@_Report() {
 // Register the native callbacks once, even when several independent ZIPs are present.
 @MOD@_Profile(false);
 var _slHub = @MOD@_Hub();
-if (_slHub.bridge == "") {
-    _slHub.bridge = "@MOD@";
-    OnModDrawGUIEnd(function() { @MOD@_KeyNotice(@MOD@_Hub()); });
-@NATIVE_EVENTS@
-}
+@BRIDGE@

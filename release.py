@@ -8,17 +8,17 @@ import sys
 from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
 
 from backup import staging_directory
-from build import VERSION
+from build import SDK_VERSION
 
 ROOT = Path(__file__).resolve().parent
 MODULES = '''backup background_game build bundle compare content dependencies diagnose equipment
              equipment_native game_path game_probe new_mod release shared siranlib sync updates widgets
              windows_process_memory'''
-SCRIPTS = '''content contracts controls dependency dispatch effects events item_ui items keys language
-             native_events panel pinyin pinyin_data records runtime scroll search settings ui'''
+SCRIPTS = '''content contracts controls dependency dispatch effects events hub item_ui items keys language
+             event_bridge native_events panel panel_bridge pinyin pinyin_data records runtime scroll search session settings ui'''
 EXAMPLES = '''README.md README.en.md build_all.py content.json equipment.json picker.gml trade.py
               trade/amber.gml trade/joinery.gml'''
-TESTS = '''test_content_safety.py test_diagnosis.py test_equipment.py test_starter.py
+TESTS = '''test_content_safety.py test_diagnosis.py test_equipment.py test_starter.py test_modules.py
            equipment_extra.json compatibility.gml'''
 
 
@@ -26,7 +26,7 @@ def sources():
     docs = ROOT / 'public' if (ROOT/'public/README.md').exists() else ROOT
     for name in ('.gitattributes', '.gitignore', 'README.md', 'README.en.md'):
         yield docs/name, name
-    for page in ('quickstart', 'content', 'equipment', 'api', 'tools'):
+    for page in ('quickstart', 'modules', 'content', 'equipment', 'api', 'tools'):
         for suffix in ('.md', '.en.md'):
             path = f'docs/{page}{suffix}'
             yield docs/path, path
@@ -76,10 +76,10 @@ def stage(destination):
         sums = [f'{sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in sorted(root.glob('*.zip'))]
         (root/'SHA256SUMS.txt').write_bytes(''.join(sums).encode('ascii'))
         root.rename(destination)
-    print(f'SiRanLib {VERSION}', destination, *sums, sep='\n')
+    print(f'SiRanLib SDK {SDK_VERSION}', destination, *sums, sep='\n')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('destination', type=Path, nargs='?', default=ROOT/'dist'/VERSION)
+    parser.add_argument('destination', type=Path, nargs='?', default=ROOT/'dist'/SDK_VERSION)
     stage(parser.parse_args().destination.resolve())

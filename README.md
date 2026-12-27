@@ -4,7 +4,7 @@
 
 SiRanLib 帮你用 `foundry:machine` 这样的名字制作物品、写配方、给装备添加效果。简单的 Mod 可以独立发包。需要跨 Mod 查询或按目标计数时，多个 Mod 可以共用一份运行库。
 
-**1.0.0 开发者预览版**面向 Windows 上的 Tinkerlands Steam 正式版，当前以单人模式为准。游戏更新后，先用测试世界核对涉及的内容。
+**SDK 1.1.0** 支持[按需选择模块](docs/modules.md)，共享项目继续使用 **运行库 1.0.0**。开发者预览版面向 Windows 上的 Tinkerlands Steam 正式版单人模式。游戏更新后，先在测试世界核对相关内容。
 
 ## 该下载哪个文件
 
@@ -23,7 +23,7 @@ SiRanLib 帮你用 `foundry:machine` 这样的名字制作物品、写配方、�
 在 SDK 根目录运行以下命令。生成的工程可以挪走单独构建。
 
 ~~~powershell
-python3 -B -X utf8 new_mod.py hillside ../Hillside --example-equipment
+python3 -B -X utf8 new_mod.py hillside ../Hillside --modules equipment --example-equipment
 python3 -B -X utf8 ../Hillside/build.py
 ~~~
 

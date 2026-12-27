@@ -20,6 +20,8 @@
 
 ## 改一个数再试
 
+每个项目的 `siranlib.json` 都列出了它选择的 `modules`。例如 TrailKit 只声明 `panel` 并开启拼音，Hillside 只声明 `equipment`。若要更改模块，在 SDK 1.1.0 目录运行 `python3 -B sync.py --starter 项目路径 --list` 预览，改用 `--write` 同步，再构建。仅修改数值或脚本时可以在工程内直接构建。
+
 解压后的 `projects/` 中有六个可独立构建的工程。用 Python 3.11 或更新版本，在示例目录打开终端。将 `projects/wayfarer/src/content.json` 的 `heal` 从 12 改为 6，再运行以下命令。输出写到 `rebuilt/`，原示例包保持不变。
 
 ~~~powershell

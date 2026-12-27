@@ -2,7 +2,9 @@
 import json
 import math
 
-from content import identifier, native_key, positive, registration_id
+from bundle import registration_id
+from content import positive
+from dependencies import identifier, native_key
 from equipment_native import LAYOUT, SLOTS, STATS, buff, native_list, stat_value, trigger_source, health_condition
 from siranlib import script_record
 

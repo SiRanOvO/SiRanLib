@@ -16,10 +16,10 @@ def generate(target):
     build(mods)
     python = [sys.executable, '-B', '-X', 'utf8']
     for prefix, options in (
-        ('trailkit', dict(pinyin=True)),
-        ('woodcraft', dict(shared=True, example=True)),
-        ('hillside', dict(equipment=True)),
-        ('wayfarer', dict(shared=True, equipment=True)),
+        ('trailkit', dict(pinyin=True, modules=['panel'])),
+        ('woodcraft', dict(shared=True, example=True, modules=['content', 'items'])),
+        ('hillside', dict(equipment=True, modules=['equipment'])),
+        ('wayfarer', dict(shared=True, equipment=True, modules=['equipment', 'items'])),
     ):
         folder = projects/prefix
         create(folder, prefix, **options)

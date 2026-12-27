@@ -4,8 +4,8 @@
 
 Run `python3 -B -X utf8 build.py` here with Python 3.11 or later. Put the resulting ZIP in the Tinkerlands `mods` directory without extracting it. If a runtime is listed above, install one copy alongside the mod. This project can build away from the SDK.
 
-- Edit `src/main.gml` for behavior. Define items and recipes in `src/content.json` using names such as `@MOD@:part` and `tinkerlands:wood`. Check external items with `build.py --mods PATH`.
+- Edit `src/main.gml` for behavior. With `content` enabled, define items and recipes in `src/content.json` using names such as `@MOD@:part` and `tinkerlands:wood`. Check external items with `build.py --mods PATH`.
 - Set your version in `build.py`. The namespace and dependencies live in `siranlib.json`. Keep published keys stable for existing saves.
-- From the SDK run `python3 -B sync.py --starter PATH` to review shared files. Use `--write` to update them. Maintain your own build script, configuration and mod logic.
+- Select `modules` in `siranlib.json` or omit the field for the full template. Run `python3 -B sync.py --starter PATH --list` from the SDK to preview changes. Replace `--list` with `--write` to sync and rebuild the project afterwards. Deselected files remain on disk. Maintain your own entry point, content, configuration and build script.
 
 Keep the [SiRanLib license](third_party/LICENSE-SiRanLib.txt) and applicable third-party notices. The builder includes them in the ZIP. Add usage instructions, credits and licensing for your own material before publishing.

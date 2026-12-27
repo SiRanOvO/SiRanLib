@@ -4,7 +4,7 @@
 
 SiRanLib lets you use names such as `foundry:machine` in item definitions, recipes and equipment effects. Ship a standalone ZIP for a small mod, or share one runtime across mods for queries and per-target counters.
 
-**1.0.0 Developer Preview** targets single-player games on the Windows Steam public build of Tinkerlands. Check affected content in a test world after game updates.
+**SDK 1.1.0** lets you [choose modules](docs/modules.en.md). Shared mods still use **runtime 1.0.0**. This developer preview targets single-player games on the Windows Steam public build of Tinkerlands. Check affected content in a test world after game updates.
 
 ## Choose a download
 
@@ -23,7 +23,7 @@ Keep one copy of the runtime. To update, exit the game, replace the file and rem
 Run these commands at the SDK root. You can move the generated project and build it independently.
 
 ~~~powershell
-python3 -B -X utf8 new_mod.py hillside ../Hillside --example-equipment
+python3 -B -X utf8 new_mod.py hillside ../Hillside --modules equipment --example-equipment
 python3 -B -X utf8 ../Hillside/build.py
 ~~~
 

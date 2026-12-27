@@ -20,6 +20,8 @@ Exit the game. Copy **only the ZIPs from one row** from `mods/` into the game's 
 
 ## Change a value and rebuild
 
+Each project's `siranlib.json` lists its selected `modules`. TrailKit requests `panel` with pinyin enabled. Hillside requests just `equipment`. To change modules, run `python3 -B sync.py --starter PATH --list` from SDK 1.1.0 to preview the selection. Replace `--list` with `--write` to sync, then rebuild. If you only edit values or scripts, build directly in the project.
+
 The extracted `projects/` folder contains six independent projects. With Python 3.11 or later, open a terminal at the example root. Change `heal` from 12 to 6 in `projects/wayfarer/src/content.json`. These commands preserve the samples and put your build in `rebuilt/`.
 
 ~~~powershell

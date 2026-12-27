@@ -4,8 +4,8 @@
 
 在这个文件夹用 Python 3.11 或更新版本运行 `python3 -B -X utf8 build.py`，将生成的 Mod ZIP 原样放入 Tinkerlands 的 `mods` 目录。若上方列出前置，把对应 ZIP 一并放入，只保留一份。项目可离开 SDK 单独构建。
 
-- 在 `src/main.gml` 写逻辑，用 `src/content.json` 定义物品及配方。物品名用 `@MOD@:part` 或 `tinkerlands:wood`。外部物品可用 `build.py --mods 目录或ZIP` 核对。
+- 在 `src/main.gml` 写逻辑。启用 `content` 后，可在 `src/content.json` 定义物品及配方。物品名用 `@MOD@:part` 或 `tinkerlands:wood`。外部物品可用 `build.py --mods 目录或ZIP` 核对。
 - 在 `build.py` 设置项目版本，在 `siranlib.json` 查看命名空间和依赖。已有存档使用的键应保持不变。
-- 在 SDK 目录运行 `python3 -B sync.py --starter 项目路径` 检查公共源码，加 `--write` 才会更新。自己的构建脚本、配置和逻辑仍由自己维护。
+- 在 `siranlib.json` 的 `modules` 中选择模块，省略则使用完整模板。从 SDK 目录运行 `python3 -B sync.py --starter 项目路径 --list` 预览，改用 `--write` 同步后再构建。取消的模块保留源文件。自己的入口、内容、配置和构建脚本由自己维护。
 
 保留 [SiRanLib 许可](third_party/LICENSE-SiRanLib.txt)和所用第三方声明。模板会把它们写入安装包。发布自己的内容时补充项目用途、操作说明、署名和授权。

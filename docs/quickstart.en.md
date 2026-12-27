@@ -14,10 +14,12 @@ Extract the SDK outside the game folder. Open a terminal in the directory contai
 
 Both modes support static items from other mods, inventory helpers, records and events. Shared projects start with `_OnReady`. The default standalone project includes a checklist panel. Equipment examples replace this entry point with minimal gear logic.
 
+These examples select features with `--modules`. Omit it for the full template. See [modules and sync](modules.en.md) to add or remove features or migrate an existing project.
+
 ## Standalone settings panel
 
 ~~~powershell
-python3 -B -X utf8 new_mod.py trailkit ../TrailKit --pinyin
+python3 -B -X utf8 new_mod.py trailkit ../TrailKit --modules panel --pinyin
 python3 -B -X utf8 ../TrailKit/build.py
 ~~~
 
@@ -29,7 +31,7 @@ Find `trailkit_Options` in your project's `src/main.gml`. Each option takes a st
 
 ~~~powershell
 python3 -B -X utf8 build.py --out-dir ../GearMods
-python3 -B -X utf8 new_mod.py wayfarer ../Wayfarer --shared --example-equipment
+python3 -B -X utf8 new_mod.py wayfarer ../Wayfarer --shared --modules equipment items --example-equipment
 python3 -B -X utf8 ../Wayfarer/build.py --out-dir ../GearMods
 python3 -B -X utf8 dependencies.py ../GearMods
 ~~~

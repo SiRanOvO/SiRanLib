@@ -14,10 +14,12 @@
 
 独立和共享项目都能引用其他 Mod 的静态物品，也能使用基础背包、记录和事件接口。共享模板从 `_OnReady` 入口开始，独立模板默认带清单面板。装备示例将入口替换成只提供装备的最小逻辑。
 
+下列示例用 `--modules` 选择功能。可不传此参数保留完整模板。添加或移除模块、迁移旧项目时，请查看[模块与同步](modules.md)。
+
 ## 路线一　独立设置页
 
 ~~~powershell
-python3 -B -X utf8 new_mod.py trailkit ../TrailKit --pinyin
+python3 -B -X utf8 new_mod.py trailkit ../TrailKit --modules panel --pinyin
 python3 -B -X utf8 ../TrailKit/build.py
 ~~~
 
@@ -29,7 +31,7 @@ python3 -B -X utf8 ../TrailKit/build.py
 
 ~~~powershell
 python3 -B -X utf8 build.py --out-dir ../GearMods
-python3 -B -X utf8 new_mod.py wayfarer ../Wayfarer --shared --example-equipment
+python3 -B -X utf8 new_mod.py wayfarer ../Wayfarer --shared --modules equipment items --example-equipment
 python3 -B -X utf8 ../Wayfarer/build.py --out-dir ../GearMods
 python3 -B -X utf8 dependencies.py ../GearMods
 ~~~

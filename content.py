@@ -1,28 +1,7 @@
 """Compile project-owned item JSON and recipe declarations for the native loader."""
 import json
-import re
-from zlib import crc32
-
-
-def registration_id(kind, key):
-    """Stable positive loader number. Identity in saves is the qualified key."""
-    # Stay above stock rows and within the 24-bit exact integer range of a float.
-    return 0x800000 | (crc32(f'{kind}:{key}'.encode('ascii')) & 0x7fffff)
-
-
-def identifier(value):
-    if not isinstance(value, str) or not re.fullmatch('[A-Za-z_][A-Za-z0-9_]*', value):
-        raise ValueError(f'Invalid content identifier {value!r}')
-    return value
-
-
-def native_key(name):
-    """Translate a public reference, preserving unqualified stock keys."""
-    owner, sep, path = name.partition(':')
-    if not sep:
-        return identifier(name)
-    path = identifier(path)
-    return path if owner == 'tinkerlands' else identifier(owner) + '@' + path
+from bundle import registration_id
+from dependencies import identifier, native_key, unique
 
 
 def positive(value):
@@ -31,16 +10,7 @@ def positive(value):
     return value
 
 
-def unique(pairs):
-    result = {}
-    for name, value in pairs:
-        if name in result:
-            raise ValueError('Duplicate content key: ' + name)
-        result[name] = value
-    return result
-
-
-def compile_content(root, prefix, script_id, *, references=None, required_api=None):
+def compile_content(root, prefix, script_id, *, references=None, required_api=None, equipment=True):
     path = root / 'src/content.json'
     if not path.exists():
         return {}, ''
@@ -70,6 +40,8 @@ def compile_content(root, prefix, script_id, *, references=None, required_api=No
     items = local_definitions('items')
     sets = local_definitions('sets')
     if sets or any('slot' in item for item in items.values()):
+        if not equipment:
+            raise ValueError('src/content.json uses equipment. Add equipment to modules and run sync.py --starter PATH --write')
         from equipment import Equipment
         gear = Equipment(prefix, items, sets, entries, used, required_api)
 
